@@ -10,6 +10,7 @@ import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 import org.mariuszgromada.math.mxparser.Expression;
@@ -27,8 +28,14 @@ public class CommandBuilder {
     private final ArrayList<String> perms;
     private final PermissionHandler permissionHandler;
 
-    public CommandBuilder(Player p, ArrayList<String> cmds, ArrayList<String> perms) {
-        this.p = p;
+    /**
+     * Creates a new CommandBuilder instance which manages the correct execution of a CommandBinder item.
+     * @param player The player to execute the commands for.
+     * @param cmds The list of commands set on the item.
+     * @param perms The list of permissions set on the item.
+     */
+    public CommandBuilder(Player player, ArrayList<String> cmds, ArrayList<String> perms) {
+        this.p = player;
         this.cmds = new ArrayDeque<>(cmds);
         this.perms = perms;
         permissionHandler = new PermissionHandler(CommandBinder.getPermsConfig());
@@ -36,10 +43,16 @@ public class CommandBuilder {
         cal.setTimeZone(timeZone);
     }
 
+    /**
+     * Replaces all normal placeholders with their values. (e.g. %player% -> PlayerName)
+     * @param cmd The command to replace the placeholders in.
+     * @return The command with all placeholders replaced.
+     */
     @SuppressWarnings("deprecation")
     private String replacePlaceholders(String cmd) {
         // Handle normal placeholders
         Entity target = getTargetEntity(p);
+        ItemStack item = p.getInventory().getItemInMainHand();
         cmd = cmd
             .replace("%player%", p.getName())
             .replace("%UUID%", p.getUniqueId().toString())
@@ -49,10 +62,10 @@ public class CommandBuilder {
             .replace("%z%", String.valueOf(p.getLocation().getZ()))
             .replace("%yaw%", String.valueOf(p.getLocation().getYaw()))
             .replace("%pitch%", String.valueOf(p.getLocation().getPitch()))
-            .replace("%item%", p.getInventory().getItemInMainHand().getType().toString())
-            .replace("%amount%", String.valueOf(p.getInventory().getItemInMainHand().getAmount()))
+            .replace("%item%", item.getType().toString())
+            .replace("%amount%", String.valueOf(item.getAmount()))
             .replace("%slot%", String.valueOf(p.getInventory().getHeldItemSlot() + 1))
-            .replace("%durability%", String.valueOf(p.getInventory().getItemInMainHand().getType().getMaxDurability() - p.getInventory().getItemInMainHand().getDurability()))
+            .replace("%durability%", String.valueOf(item.getType().getMaxDurability() - item.getDurability()))
             .replace("%playersOnline%", String.valueOf(Bukkit.getOnlinePlayers().size()))
             .replace("%block%", p.getTargetBlock(null, 128).getType().toString())
             .replace("%year%", String.valueOf(cal.get(Calendar.YEAR)))
@@ -85,9 +98,11 @@ public class CommandBuilder {
 
         // Handle placeholders with inputs after all others got replaced
         if (cmd.contains("%randomNum:")) {
+            // Gets everything between %randomNum: and % (e.g., %randomNum:1-10% -> 1-10)
             Pattern pattern = Pattern.compile("%randomNum:([^%]+)%");
             Matcher matcher = pattern.matcher(cmd);
             while (matcher.find()) {
+                // Get start and end of range
                 String[] range = matcher.group(1).split("-");
                 if (range.length == 2) {
                     try {
@@ -112,9 +127,12 @@ public class CommandBuilder {
             Matcher matcher = scorePattern.matcher(cmd);
             while (matcher.find()) {
                 String scoreName = matcher.group(1);
-                if (p.getScoreboard().getObjective(scoreName) != null) {
-                    int score = p.getScoreboard().getObjective(scoreName).getScore(p.getName()).getScore();
+                var objective = p.getScoreboard().getObjective(scoreName);
+                if (objective != null) {
+                    int score = objective.getScore(p.getName()).getScore();
                     cmd = cmd.replace("%score:" + scoreName + "%", String.valueOf(score));
+                } else {
+                    cmd = cmd.replace(matcher.group(0), "Error: Objective not found");
                 }
             }
         }

@@ -58,8 +58,7 @@ public class ItemInteractListener implements Listener {
         NBTHandler nbtHandler = new NBTHandler(item);
         if (nbtHandler.isOnCooldown()) {
             // If cooldown is still running, print it to the player
-            double remainingCooldown = nbtHandler.getRemainingCooldown();
-            if (remainingCooldown > 0) {
+            if (nbtHandler.isOnCooldown()) {
                 String msg = nbtHandler.getMessage(MessageType.ON_COOLDOWN);
                 if (msg != null) {
                     p.sendMessage(msg);
