@@ -16,7 +16,7 @@ public class InventoryListener implements Listener {
 
     @EventHandler
     private void onClick(InventoryClickEvent e) {
-        if (e.getView().getTitle().equals(Messages.CONFIRM_INV_TITLE.Message)) {
+        if (e.getView().getTitle().equals(Messages.CONFIRM_INV_TITLE.getMessage())) {
             if (e.getCurrentItem() == null || e.getCurrentItem().getItemMeta() == null) {
                 return;
             }

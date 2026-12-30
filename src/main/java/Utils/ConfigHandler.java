@@ -39,7 +39,7 @@ public class ConfigHandler {
                 continue;
             }
             if (msgCfg.get(configKey) == null) {
-                msgCfg.set(configKey, msg.Message);
+                msgCfg.set(configKey, msg.getUnformattedMessage());
             }
         }
         try {
@@ -60,7 +60,7 @@ public class ConfigHandler {
             }
         }
         try {
-            permCfg.save(messagesFile);
+            permCfg.save(permissionsFile);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -73,7 +73,7 @@ public class ConfigHandler {
             if (configKey == null) {
                 continue;
             }
-            msg.Message = cfg.getString(configKey);
+            msg.setMessage(cfg.getString(configKey));
         }
     }
 

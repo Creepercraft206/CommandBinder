@@ -3,18 +3,18 @@ package Utils;
 import javax.annotation.Nullable;
 
 public enum MessageType {
-    CMD_ADDED("cmdAdded"),
-    CMD_REMOVED("cmdRemoved"),
-    CMD_INSERTED("cmdInserted"),
-    CMD_SET("cmdSet"),
-    ONE_TIME_USE_TRUE("oneTimeUseTrue"),
-    ONE_TIME_USE_FALSE("oneTimeUseFalse"),
-    CONFIRM_TRUE("confirmTrue"),
-    CONFIRM_FALSE("confirmFalse"),
-    ON_COOLDOWN("onCooldown"),
-    COOLDOWN_SET("cooldownSet"),
-    COOLDOWN_REMOVED("cooldownRemoved"),
-    NO_PERMS("noPerms");
+    CMD_ADDED("cmd-added"),
+    CMD_REMOVED("cmd-removed"),
+    CMD_INSERTED("cmd-inserted"),
+    CMD_SET("cmd-set"),
+    ONE_TIME_USE_TRUE("one-time-use-true"),
+    ONE_TIME_USE_FALSE("one-time-use-false"),
+    CONFIRM_TRUE("confirm-true"),
+    CONFIRM_FALSE("confirm-false"),
+    ON_COOLDOWN("on-cooldown"),
+    COOLDOWN_SET("cooldown-set"),
+    COOLDOWN_REMOVED("cooldown-removed"),
+    NO_PERMS("no-perms");
 
     MessageType(String messageIdentifier) {
         this.messageIdentifier = messageIdentifier;

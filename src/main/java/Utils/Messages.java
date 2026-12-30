@@ -22,7 +22,7 @@ public enum Messages {
     COOLDOWN_SET("Cooldown-Set", "%prefix% §3Cooldown §7wurde erfolgreich auf §3%cooldown% §7Sekunden gesetzt!"),
     COOLDOWN_REMOVED("Cooldown-Removed", "%prefix% §3Cooldown §7wurde erfolgreich entfernt!"),
     ON_COOLDOWN("On-Cooldown", "%prefix% §cDu musst noch §3%remaining% §cSekunden warten, bevor du dieses Item erneut verwenden kannst."),
-    MESSAGE_SET("Message-Set", "%prefix% Die Message §3%type% §7wurde erfolgreich auf '%message%§r§7' für dieses Item gesetzt!"),
+    MESSAGE_SET("Message-Set", "%prefix% Die Message §3%type% §7wurde erfolgreich auf \"%message%§r§7\" für dieses Item gesetzt!"),
     MESSAGE_UNSET("Message-Unset", "%prefix% §7Die Message §3%type% §7wurde erfolgreich für dieses Item entfernt!"),
     MESSAGE_RESET("Message-Reset", "%prefix% §7Die Message §3%type% §7wurde erfolgreich auf den §3Systemwert §7zurückgesetzt!"),
     LIST_HEADER("List-Header", "%prefix% §3Commands:"),
@@ -120,7 +120,7 @@ public enum Messages {
 
     Messages(@Nullable String configKey, String message) {
         this.configKey = configKey;
-        this.Message = message;
+        this.message = message;
     }
 
     Messages(String message) {
@@ -132,14 +132,20 @@ public enum Messages {
     public @Nullable String getConfigKey() {
         return configKey;
     }
-    public String Message;
+    private String message;
 
-    public static @Nullable Messages getByKey(String key) {
-        for (Messages msg : Messages.values()) {
-            if (msg.configKey != null && msg.configKey.equalsIgnoreCase(key)) {
-                return msg;
-            }
+    public String getMessage() {
+        if (message.contains("%prefix%")) {
+            return message.replace("%prefix%", Messages.PREFIX.getMessage());
         }
-        return null;
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public String getUnformattedMessage() {
+        return message;
     }
 }

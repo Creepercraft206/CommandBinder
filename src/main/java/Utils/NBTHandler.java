@@ -365,7 +365,6 @@ public class NBTHandler {
     // ------------------ Permissions ------------------ //
 
     // ------------------- Messages ------------------- //
-
     /**
      * Sets a item-specific message for the given message type. (NBT-Key: {@code cbmsg-<messageType>})
      * @param messageType The message type to set the message for.
@@ -407,18 +406,18 @@ public class NBTHandler {
             }
 
             return switch (messageType) {
-                case CMD_ADDED -> Messages.CMD_ADDED.Message;
-                case CMD_REMOVED -> Messages.CMD_REMOVED.Message;
-                case CMD_INSERTED -> Messages.CMD_INSERTED.Message;
-                case CMD_SET -> Messages.CMD_SET.Message;
-                case ONE_TIME_USE_TRUE -> Messages.ONE_TIME_USE_TRUE.Message;
-                case ONE_TIME_USE_FALSE -> Messages.ONE_TIME_USE_FALSE.Message;
-                case CONFIRM_TRUE -> Messages.CONFIRM_TRUE.Message;
-                case CONFIRM_FALSE -> Messages.CONFIRM_FALSE.Message;
-                case ON_COOLDOWN -> Messages.ON_COOLDOWN.Message.replace("%remaining%", String.valueOf(getRemainingCooldown()));
-                case COOLDOWN_SET -> Messages.COOLDOWN_SET.Message;
-                case COOLDOWN_REMOVED -> Messages.COOLDOWN_REMOVED.Message;
-                case NO_PERMS -> Messages.NO_PERMS.Message;
+                case CMD_ADDED -> Messages.CMD_ADDED.getMessage();
+                case CMD_REMOVED -> Messages.CMD_REMOVED.getMessage();
+                case CMD_INSERTED -> Messages.CMD_INSERTED.getMessage();
+                case CMD_SET -> Messages.CMD_SET.getMessage();
+                case ONE_TIME_USE_TRUE -> Messages.ONE_TIME_USE_TRUE.getMessage();
+                case ONE_TIME_USE_FALSE -> Messages.ONE_TIME_USE_FALSE.getMessage();
+                case CONFIRM_TRUE -> Messages.CONFIRM_TRUE.getMessage();
+                case CONFIRM_FALSE -> Messages.CONFIRM_FALSE.getMessage();
+                case ON_COOLDOWN -> Messages.ON_COOLDOWN.getMessage().replace("%remaining%", String.valueOf(getRemainingCooldown()));
+                case COOLDOWN_SET -> Messages.COOLDOWN_SET.getMessage();
+                case COOLDOWN_REMOVED -> Messages.COOLDOWN_REMOVED.getMessage();
+                case NO_PERMS -> Messages.NO_PERMS.getMessage();
             };
         }
         return null;

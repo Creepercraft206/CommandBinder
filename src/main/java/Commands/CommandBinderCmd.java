@@ -31,10 +31,10 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
         // Display Help
         if (args.length == 0 || args[0].equalsIgnoreCase("help")) {
             if (!p.hasPermission("commandbinder.help")) {
-                p.sendMessage(Messages.NO_PERMS.Message);
+                p.sendMessage(Messages.NO_PERMS.getMessage());
                 return false;
             }
-            p.sendMessage(Messages.HELP_TEXT.Message);
+            p.sendMessage(Messages.HELP_TEXT.getMessage());
             return true;
         }
 
@@ -43,28 +43,28 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
             //region Placeholders, Info, Custom Commands
             case "placeholders" -> {
                 if (!p.hasPermission("commandbinder.placeholders")) {
-                    p.sendMessage(Messages.NO_PERMS.Message);
+                    p.sendMessage(Messages.NO_PERMS.getMessage());
                     return false;
                 }
-                p.sendMessage(Messages.PLACEHOLDER_TEXT.Message);
+                p.sendMessage(Messages.PLACEHOLDER_TEXT.getMessage());
                 return true;
             }
 
             case "info" -> {
                 if (!p.hasPermission("commandbinder.info")) {
-                    p.sendMessage(Messages.NO_PERMS.Message);
+                    p.sendMessage(Messages.NO_PERMS.getMessage());
                     return false;
                 }
-                p.sendMessage(Messages.INFO_TEXT.Message);
+                p.sendMessage(Messages.INFO_TEXT.getMessage());
                 return true;
             }
 
             case "customcommands", "customcmds", "ccmds" -> {
                 if (!p.hasPermission("commandbinder.customcmds")) {
-                    p.sendMessage(Messages.NO_PERMS.Message);
+                    p.sendMessage(Messages.NO_PERMS.getMessage());
                     return false;
                 }
-                p.sendMessage(Messages.CUSTOM_CMDS_TEXT.Message);
+                p.sendMessage(Messages.CUSTOM_CMDS_TEXT.getMessage());
                 return true;
             }
             //endregion
@@ -77,11 +77,11 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
                     return false;
                 }
                 if (args.length == 1) {
-                    p.sendMessage(Messages.USAGE_ADD.Message);
+                    p.sendMessage(Messages.USAGE_ADD.getMessage());
                     return false;
                 }
                 if (!item.getType().isItem()) {
-                    p.sendMessage(Messages.NO_ITEM.Message);
+                    p.sendMessage(Messages.NO_ITEM.getMessage());
                     return false;
                 }
 
@@ -104,11 +104,11 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
                     return false;
                 }
                 if (args.length != 2) {
-                    p.sendMessage(Messages.USAGE_REMOVE.Message);
+                    p.sendMessage(Messages.USAGE_REMOVE.getMessage());
                     return false;
                 }
                 if (!item.getType().isItem()) {
-                    p.sendMessage(Messages.NO_ITEM.Message);
+                    p.sendMessage(Messages.NO_ITEM.getMessage());
                     return false;
                 }
 
@@ -117,7 +117,7 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
 
                     // Check if the id is valid and even an integer
                     if (Integer.parseInt(args[1]) > nbtHandler.getHighestId() || Integer.parseInt(args[1]) <= 0) {
-                        p.sendMessage(Messages.INVALID_ID.Message);
+                        p.sendMessage(Messages.INVALID_ID.getMessage());
                         return false;
                     }
                     nbtHandler.removeCommand(Integer.parseInt(args[1]));
@@ -125,7 +125,7 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
                     sendMessage(p, item, MessageType.CMD_REMOVED);
                     return true;
                 } catch (NumberFormatException e) {
-                    p.sendMessage(Messages.INVALID_ID.Message);
+                    p.sendMessage(Messages.INVALID_ID.getMessage());
                     return false;
                 }
             }
@@ -139,11 +139,11 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
                     return false;
                 }
                 if (args.length <= 2) {
-                    p.sendMessage(Messages.USAGE_INSERT.Message);
+                    p.sendMessage(Messages.USAGE_INSERT.getMessage());
                     return false;
                 }
                 if (!item.getType().isItem()) {
-                    p.sendMessage(Messages.NO_ITEM.Message);
+                    p.sendMessage(Messages.NO_ITEM.getMessage());
                     return false;
                 }
 
@@ -152,7 +152,7 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
 
                     // Check if the id is valid and even an integer
                     if (Integer.parseInt(args[1]) >= nbtHandler.getHighestId() || Integer.parseInt(args[1]) < 0) {
-                        p.sendMessage(Messages.INVALID_ID.Message);
+                        p.sendMessage(Messages.INVALID_ID.getMessage());
                         return false;
                     }
 
@@ -163,7 +163,7 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
                     sendMessage(p, p.getInventory().getItemInMainHand(), MessageType.CMD_INSERTED);
                     return true;
                 } catch (NumberFormatException e) {
-                    p.sendMessage(Messages.INVALID_ID.Message);
+                    p.sendMessage(Messages.INVALID_ID.getMessage());
                     return false;
                 }
             }
@@ -177,11 +177,11 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
                     return false;
                 }
                 if (args.length <= 2) {
-                    p.sendMessage(Messages.USAGE_SET.Message);
+                    p.sendMessage(Messages.USAGE_SET.getMessage());
                     return false;
                 }
                 if (!item.getType().isItem()) {
-                    p.sendMessage(Messages.NO_ITEM.Message);
+                    p.sendMessage(Messages.NO_ITEM.getMessage());
                     return false;
                 }
 
@@ -190,7 +190,7 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
 
                     // Check if the id is valid and even an integer
                     if (Integer.parseInt(args[1]) > nbtHandler.getHighestId() || Integer.parseInt(args[1]) <= 0) {
-                        p.sendMessage(Messages.INVALID_ID.Message);
+                        p.sendMessage(Messages.INVALID_ID.getMessage());
                         return false;
                     }
 
@@ -201,7 +201,7 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
                     sendMessage(p, item, MessageType.CMD_SET);
                     return true;
                 } catch (NumberFormatException e) {
-                    p.sendMessage(Messages.INVALID_ID.Message);
+                    p.sendMessage(Messages.INVALID_ID.getMessage());
                     return false;
                 }
             }
@@ -215,24 +215,24 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
                     return false;
                 }
                 if (!item.getType().isItem()) {
-                    p.sendMessage(Messages.NO_ITEM.Message);
+                    p.sendMessage(Messages.NO_ITEM.getMessage());
                     return false;
                 }
 
                 NBTHandler nbtHandler = new NBTHandler(item);
-                p.sendMessage(Messages.LIST_HEADER.Message);
+                p.sendMessage(Messages.LIST_HEADER.getMessage());
 
                 if (nbtHandler.getHighestId() == 0) {
-                    p.sendMessage(Messages.NO_CMDS.Message);
+                    p.sendMessage(Messages.NO_CMDS.getMessage());
                     return true;
                 }
 
                 // Display commands with altering prefix based on id mod 2
                 for (int i = 1; i < nbtHandler.getHighestId(); i++) {
                     if (i % 2 == 0) {
-                        p.sendMessage(Messages.LIST_ITEM_EVEN.Message + i + Messages.LIST_ITEM_PLACEHOLDER.Message + nbtHandler.getCommand(i));
+                        p.sendMessage(Messages.LIST_ITEM_EVEN.getMessage() + i + Messages.LIST_ITEM_PLACEHOLDER.getMessage() + nbtHandler.getCommand(i));
                     } else {
-                        p.sendMessage(Messages.LIST_ITEM_ODD.Message + i + Messages.LIST_ITEM_PLACEHOLDER.Message + nbtHandler.getCommand(i));
+                        p.sendMessage(Messages.LIST_ITEM_ODD.getMessage() + i + Messages.LIST_ITEM_PLACEHOLDER.getMessage() + nbtHandler.getCommand(i));
                     }
                 }
                 return true;
@@ -247,11 +247,11 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
                     return false;
                 }
                 if (args.length != 2) {
-                    p.sendMessage(Messages.USAGE_COOLDOWN.Message);
+                    p.sendMessage(Messages.USAGE_COOLDOWN.getMessage());
                     return false;
                 }
                 if (!item.getType().isItem()) {
-                    p.sendMessage(Messages.NO_ITEM.Message);
+                    p.sendMessage(Messages.NO_ITEM.getMessage());
                     return false;
                 }
 
@@ -269,7 +269,7 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
                     }
                     return true;
                 } catch (NumberFormatException e) {
-                    p.sendMessage(Messages.INVALID_COOLDOWN.Message);
+                    p.sendMessage(Messages.INVALID_COOLDOWN.getMessage());
                     return false;
                 }
             }
@@ -283,11 +283,11 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
                     return false;
                 }
                 if (args.length == 1) {
-                    p.sendMessage(Messages.USAGE_ADD_PERM.Message);
+                    p.sendMessage(Messages.USAGE_ADD_PERM.getMessage());
                     return false;
                 }
                 if (!item.getType().isItem()) {
-                    p.sendMessage(Messages.NO_ITEM.Message);
+                    p.sendMessage(Messages.NO_ITEM.getMessage());
                     return false;
                 }
 
@@ -305,20 +305,20 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
                     return false;
                 }
                 if (args.length == 1) {
-                    p.sendMessage(Messages.USAGE_REMOVE_PERM.Message);
+                    p.sendMessage(Messages.USAGE_REMOVE_PERM.getMessage());
                     return false;
                 }
                 if (!item.getType().isItem()) {
-                    p.sendMessage(Messages.NO_ITEM.Message);
+                    p.sendMessage(Messages.NO_ITEM.getMessage());
                     return false;
                 }
 
                 NBTHandler nbtHandler = new NBTHandler(item);
                 if (nbtHandler.removePermission(args[1])) {
-                    p.sendMessage(Messages.PERM_REMOVED.Message);
+                    p.sendMessage(Messages.PERM_REMOVED.getMessage());
                     return true;
                 } else {
-                    p.sendMessage(Messages.INVALID_PERM.Message);
+                    p.sendMessage(Messages.INVALID_PERM.getMessage());
                     return false;
                 }
             }
@@ -332,14 +332,14 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
                     return false;
                 }
                 if (!item.getType().isItem()) {
-                    p.sendMessage(Messages.NO_ITEM.Message);
+                    p.sendMessage(Messages.NO_ITEM.getMessage());
                     return false;
                 }
 
                 NBTHandler nbtHandler = new NBTHandler(item);
-                p.sendMessage(Messages.LIST_PERM_HEADER.Message);
+                p.sendMessage(Messages.LIST_PERM_HEADER.getMessage());
                 for (int i = 1; i < nbtHandler.getHighestPermId(); i++) {
-                    p.sendMessage(Messages.LIST_ITEM_EVEN.Message + "§3" + nbtHandler.getPermission(i));
+                    p.sendMessage(Messages.LIST_ITEM_EVEN.getMessage() + "§3" + nbtHandler.getPermission(i));
                 }
                 return true;
             }
@@ -353,7 +353,7 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
                     return false;
                 }
                 if (!item.getType().isItem()) {
-                    p.sendMessage(Messages.NO_ITEM.Message);
+                    p.sendMessage(Messages.NO_ITEM.getMessage());
                     return false;
                 }
 
@@ -372,11 +372,11 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
                     return false;
                 }
                 if (args.length != 2) {
-                    p.sendMessage(Messages.USAGE_ONE_TIME_USE.Message);
+                    p.sendMessage(Messages.USAGE_ONE_TIME_USE.getMessage());
                     return false;
                 }
                 if (!item.getType().isItem()) {
-                    p.sendMessage(Messages.NO_ITEM.Message);
+                    p.sendMessage(Messages.NO_ITEM.getMessage());
                     return false;
                 }
 
@@ -388,7 +388,7 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
                     nbtHandler.setOneTimeUseState(false);
                     sendMessage(p, item, MessageType.ONE_TIME_USE_FALSE);
                 } else {
-                    p.sendMessage(Messages.USAGE_ONE_TIME_USE.Message);
+                    p.sendMessage(Messages.USAGE_ONE_TIME_USE.getMessage());
                     return false;
                 }
                 return true;
@@ -403,11 +403,11 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
                     return false;
                 }
                 if (args.length != 2) {
-                    p.sendMessage(Messages.USAGE_CONFIRM.Message);
+                    p.sendMessage(Messages.USAGE_CONFIRM.getMessage());
                     return false;
                 }
                 if (!item.getType().isItem()) {
-                    p.sendMessage(Messages.NO_ITEM.Message);
+                    p.sendMessage(Messages.NO_ITEM.getMessage());
                     return false;
                 }
 
@@ -421,7 +421,7 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
                     sendMessage(p, item, MessageType.CONFIRM_FALSE);
                     return true;
                 } else {
-                    p.sendMessage(Messages.USAGE_CONFIRM.Message);
+                    p.sendMessage(Messages.USAGE_CONFIRM.getMessage());
                     return false;
                 }
             }
@@ -435,28 +435,28 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
                     return false;
                 }
                 if (args.length < 2) {
-                    p.sendMessage(Messages.USAGE_SET_MESSAGE.Message);
+                    p.sendMessage(Messages.USAGE_SET_MESSAGE.getMessage());
                     return false;
                 }
                 // Check if MessageType is valid
                 MessageType messageType = MessageType.fromString(args[1]);
                 if (messageType == null) {
-                    p.sendMessage(Messages.USAGE_SET_MESSAGE.Message);
+                    p.sendMessage(Messages.USAGE_SET_MESSAGE.getMessage());
                     return false;
                 }
                 if (!item.getType().isItem()) {
-                    p.sendMessage(Messages.NO_ITEM.Message);
+                    p.sendMessage(Messages.NO_ITEM.getMessage());
                     return false;
                 }
 
                 NBTHandler nbtHandler = new NBTHandler(item);
                 if (args.length >= 3) {
                     nbtHandler.setMessage(messageType, String.join(" ", Arrays.copyOfRange(args, 2, args.length)));
-                    p.sendMessage(Messages.MESSAGE_SET.Message.replace("%type%", messageType.getMessageIdentifier()).replace("%message%", String.join(" ", Arrays.copyOfRange(args, 2, args.length))));
+                    p.sendMessage(Messages.MESSAGE_SET.getMessage().replace("%type%", messageType.getMessageIdentifier()).replace("%message%", String.join(" ", Arrays.copyOfRange(args, 2, args.length))));
                 } else {
                     // If no message is provided, disable the output
                     nbtHandler.setMessage(messageType, "");
-                    p.sendMessage(Messages.MESSAGE_UNSET.Message.replace("%type%", messageType.getMessageIdentifier()));
+                    p.sendMessage(Messages.MESSAGE_UNSET.getMessage().replace("%type%", messageType.getMessageIdentifier()));
                 }
                 return true;
             }
@@ -470,23 +470,23 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
                     return false;
                 }
                 if (args.length < 2) {
-                    p.sendMessage(Messages.USAGE_RESET_MESSAGE.Message);
+                    p.sendMessage(Messages.USAGE_RESET_MESSAGE.getMessage());
                     return false;
                 }
                 // Check if MessageType is valid
                 MessageType messageType = MessageType.fromString(args[1]);
                 if (messageType == null) {
-                    p.sendMessage(Messages.USAGE_RESET_MESSAGE.Message);
+                    p.sendMessage(Messages.USAGE_RESET_MESSAGE.getMessage());
                     return false;
                 }
                 if (!item.getType().isItem()) {
-                    p.sendMessage(Messages.NO_ITEM.Message);
+                    p.sendMessage(Messages.NO_ITEM.getMessage());
                     return false;
                 }
 
                 NBTHandler nbtHandler = new NBTHandler(item);
                 nbtHandler.resetMessage(messageType);
-                p.sendMessage(Messages.MESSAGE_RESET.Message.replace("%type%", args[1]));
+                p.sendMessage(Messages.MESSAGE_RESET.getMessage().replace("%type%", args[1]));
                 return true;
             }
             //endregion
