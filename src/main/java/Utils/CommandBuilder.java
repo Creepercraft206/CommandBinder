@@ -38,7 +38,7 @@ public class CommandBuilder {
         this.p = player;
         this.cmds = new ArrayDeque<>(cmds);
         this.perms = perms;
-        permissionHandler = new PermissionHandler(CommandBinder.getPermsConfig());
+        permissionHandler = new PermissionHandler();
         TimeZone timeZone = TimeZone.getTimeZone(ZoneId.systemDefault());
         cal.setTimeZone(timeZone);
     }

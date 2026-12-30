@@ -17,17 +17,17 @@ public enum MessageType {
     NO_PERMS("noPerms");
 
     MessageType(String messageIdentifier) {
-        this.messsageIdentifier = messageIdentifier;
+        this.messageIdentifier = messageIdentifier;
     }
 
-    private final String messsageIdentifier;
+    private final String messageIdentifier;
 
     /**
      * Gets the identifier used on items and in the config.
      * @return The identifier.
      */
     public String getMessageIdentifier() {
-        return messsageIdentifier;
+        return messageIdentifier;
     }
 
     /**

@@ -407,18 +407,18 @@ public class NBTHandler {
             }
 
             return switch (messageType) {
-                case CMD_ADDED -> Messages.cmdAdded;
-                case CMD_REMOVED -> Messages.cmdRemoved;
-                case CMD_INSERTED -> Messages.cmdInserted;
-                case CMD_SET -> Messages.cmdSet;
-                case ONE_TIME_USE_TRUE -> Messages.oneTimeUseTrue;
-                case ONE_TIME_USE_FALSE -> Messages.oneTimeUseFalse;
-                case CONFIRM_TRUE -> Messages.confirmTrue;
-                case CONFIRM_FALSE -> Messages.confirmFalse;
-                case ON_COOLDOWN -> Messages.onCooldown.replace("%remaining%", String.valueOf(getRemainingCooldown()));
-                case COOLDOWN_SET -> Messages.cooldownSet;
-                case COOLDOWN_REMOVED -> Messages.cooldownRemoved;
-                case NO_PERMS -> Messages.noPerms;
+                case CMD_ADDED -> Messages.CMD_ADDED.Message;
+                case CMD_REMOVED -> Messages.CMD_REMOVED.Message;
+                case CMD_INSERTED -> Messages.CMD_INSERTED.Message;
+                case CMD_SET -> Messages.CMD_SET.Message;
+                case ONE_TIME_USE_TRUE -> Messages.ONE_TIME_USE_TRUE.Message;
+                case ONE_TIME_USE_FALSE -> Messages.ONE_TIME_USE_FALSE.Message;
+                case CONFIRM_TRUE -> Messages.CONFIRM_TRUE.Message;
+                case CONFIRM_FALSE -> Messages.CONFIRM_FALSE.Message;
+                case ON_COOLDOWN -> Messages.ON_COOLDOWN.Message.replace("%remaining%", String.valueOf(getRemainingCooldown()));
+                case COOLDOWN_SET -> Messages.COOLDOWN_SET.Message;
+                case COOLDOWN_REMOVED -> Messages.COOLDOWN_REMOVED.Message;
+                case NO_PERMS -> Messages.NO_PERMS.Message;
             };
         }
         return null;

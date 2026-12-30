@@ -5,17 +5,12 @@ import org.bukkit.entity.Player;
 
 public class PermissionHandler {
 
-    private final String cmdAddPerm;
-    private final String cmdRemovePerm;
+    private static String cmdAddPerm;
+    private static String cmdRemovePerm;
 
-    /**
-     * The PermissionHandler adds and removes permissions based on the set commands of the config keys
-     * `Cmd-add-permission` and `Cmd-remove-permission`.
-     * @param permsConfig The config to use for the permission commands.
-     */
-    public PermissionHandler(ConfigHandler permsConfig) {
-        cmdAddPerm = permsConfig.getConfigSetting("Cmd-add-permission");
-        cmdRemovePerm = permsConfig.getConfigSetting("Cmd-remove-permission");
+    public static void SetPermissionCommands(String addPerm, String removePerm) {
+        cmdAddPerm = addPerm;
+        cmdRemovePerm = removePerm;
     }
 
     /**
