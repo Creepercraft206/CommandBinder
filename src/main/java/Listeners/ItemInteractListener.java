@@ -1,9 +1,6 @@
 package Listeners;
 
-import Utils.CommandBuilder;
-import Utils.ItemCreatorClass;
-import Utils.MessageType;
-import Utils.NBTHandler;
+import Utils.*;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -72,10 +69,10 @@ public class ItemInteractListener implements Listener {
 
         // If the item has confirm = true, show the inventory for it
         if (nbtHandler.getConfirmState()) {
-            Inventory inv = Bukkit.createInventory(p, 9, "§3Item nutzen?");
-            for (int i = 0; i < 9; i++) inv.setItem(i, ItemCreatorClass.createItem(Material.GRAY_STAINED_GLASS_PANE, 1, "§7", false, null));
-            inv.setItem(2, ItemCreatorClass.createItem(Material.LIME_DYE, 1, "§aJa", false, null));
-            inv.setItem(6, ItemCreatorClass.createItem(Material.RED_DYE, 1, "§cNein", false, null));
+            Inventory inv = Bukkit.createInventory(p, 9, Messages.confirmInvTitle);
+            for (int i = 0; i < 9; i++) inv.setItem(i, ItemCreatorClass.createItem(Material.GRAY_STAINED_GLASS_PANE, 1, "§" + i, false, null, "glass_pane"));
+            inv.setItem(2, ItemCreatorClass.createItem(Material.LIME_DYE, 1, Messages.confirmTrueItemName, false, null, "confirmTrue"));
+            inv.setItem(6, ItemCreatorClass.createItem(Material.RED_DYE, 1, Messages.confirmFalseItemName, false, null, "confirmFalse"));
             p.openInventory(inv);
         } else {
             // If not, execute the builder

@@ -374,7 +374,7 @@ public class NBTHandler {
     public void setMessage(MessageType messageType, String message) {
         ItemMeta itemMeta = this.item.getItemMeta();
         if (itemMeta != null) {
-            itemMeta.getPersistentDataContainer().set(NamespacedKey.minecraft(this.messagePrefix + messageType.getMesssageIdentifier()), PersistentDataType.STRING, message);
+            itemMeta.getPersistentDataContainer().set(NamespacedKey.minecraft(this.messagePrefix + messageType.getMessageIdentifier()), PersistentDataType.STRING, message);
             this.item.setItemMeta(itemMeta);
         }
     }
@@ -386,8 +386,8 @@ public class NBTHandler {
     public void resetMessage(MessageType messageType) {
         ItemMeta itemMeta = this.item.getItemMeta();
         if (itemMeta != null) {
-            if (itemMeta.getPersistentDataContainer().has(NamespacedKey.minecraft(this.messagePrefix + messageType.getMesssageIdentifier()), PersistentDataType.STRING)) {
-                itemMeta.getPersistentDataContainer().remove(NamespacedKey.minecraft(this.messagePrefix + messageType.getMesssageIdentifier()));
+            if (itemMeta.getPersistentDataContainer().has(NamespacedKey.minecraft(this.messagePrefix + messageType.getMessageIdentifier()), PersistentDataType.STRING)) {
+                itemMeta.getPersistentDataContainer().remove(NamespacedKey.minecraft(this.messagePrefix + messageType.getMessageIdentifier()));
                 this.item.setItemMeta(itemMeta);
             }
         }
@@ -401,7 +401,7 @@ public class NBTHandler {
     public @Nullable String getMessage(MessageType messageType) {
         ItemMeta itemMeta = this.item.getItemMeta();
         if (itemMeta != null) {
-            String message = itemMeta.getPersistentDataContainer().get(NamespacedKey.minecraft(this.messagePrefix + messageType.getMesssageIdentifier()), PersistentDataType.STRING);
+            String message = itemMeta.getPersistentDataContainer().get(NamespacedKey.minecraft(this.messagePrefix + messageType.getMessageIdentifier()), PersistentDataType.STRING);
             if (message != null) {
                 return message.isEmpty() ? null : message;
             }

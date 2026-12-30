@@ -16,8 +16,8 @@ public enum MessageType {
     COOLDOWN_REMOVED("cooldownRemoved"),
     NO_PERMS("noPerms");
 
-    MessageType(String messsageIdentifier) {
-        this.messsageIdentifier = messsageIdentifier;
+    MessageType(String messageIdentifier) {
+        this.messsageIdentifier = messageIdentifier;
     }
 
     private final String messsageIdentifier;
@@ -26,7 +26,7 @@ public enum MessageType {
      * Gets the identifier used on items and in the config.
      * @return The identifier.
      */
-    public String getMesssageIdentifier() {
+    public String getMessageIdentifier() {
         return messsageIdentifier;
     }
 
@@ -38,7 +38,7 @@ public enum MessageType {
         MessageType[] messageTypes = MessageType.values();
         String[] messageTypeStrings = new String[messageTypes.length];
         for (int i = 0; i < messageTypes.length; i++) {
-            messageTypeStrings[i] = messageTypes[i].getMesssageIdentifier();
+            messageTypeStrings[i] = messageTypes[i].getMessageIdentifier();
         }
         return messageTypeStrings;
     }
@@ -50,7 +50,7 @@ public enum MessageType {
      */
     public static @Nullable MessageType fromString(String string) {
         for (MessageType type : MessageType.values()) {
-            if (type.getMesssageIdentifier().equalsIgnoreCase(string)) {
+            if (type.getMessageIdentifier().equalsIgnoreCase(string)) {
                 return type;
             }
         }

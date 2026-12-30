@@ -17,6 +17,9 @@ public class Messages {
     public static String oneTimeUseFalse = prefix + "§3OneTimeUse §7wurde erfolgreich auf §3false $7gesetzt!";
     public static String confirmTrue = prefix + "§3Confirm §7wurde erfolgreich auf §3true §7gesetzt!";
     public static String confirmFalse = prefix + "§3Confirm §7wurde erfolgreich auf §3false §7gesetzt!";
+    public static String confirmInvTitle = "§3Item nutzen?";
+    public static String confirmTrueItemName = "§aJa";
+    public static String confirmFalseItemName = "§cNein";
     public static String cooldownSet = prefix + "§3Cooldown §7wurde erfolgreich auf §3%cooldown% §7Sekunden gesetzt!";
     public static String cooldownRemoved = prefix + "§3Cooldown §7wurde erfolgreich entfernt!";
     public static String onCooldown = prefix + "§cDu musst noch §3%remaining% §cSekunden warten, bevor du dieses Item erneut verwenden kannst.";

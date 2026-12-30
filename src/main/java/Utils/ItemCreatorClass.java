@@ -1,8 +1,10 @@
 package Utils;
 
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataType;
 
 import java.util.Arrays;
 
@@ -17,7 +19,7 @@ public class ItemCreatorClass {
      * @param lore The lore of the item.
      * @return The created ItemStack.
      */
-    public static ItemStack createItem(Material mat, int amount, String name, boolean unbreakable, String[] lore) {
+    public static ItemStack createItem(Material mat, int amount, String name, boolean unbreakable, String[] lore, String itemId) {
         ItemStack item = new ItemStack(mat, amount);
         ItemMeta meta = item.getItemMeta();
         if (meta == null) {
@@ -25,12 +27,13 @@ public class ItemCreatorClass {
         }
 
         meta.setDisplayName(name);
-        if (unbreakable) {
-            meta.setUnbreakable(true);
-        }
+        meta.setUnbreakable(unbreakable);
+
         if (lore != null) {
             meta.setLore(Arrays.asList(lore));
         }
+
+        meta.getPersistentDataContainer().set(NamespacedKey.minecraft("cb-item-id"), PersistentDataType.STRING, itemId);
 
         item.setItemMeta(meta);
         return item;

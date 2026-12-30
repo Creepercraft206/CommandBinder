@@ -452,11 +452,11 @@ public class CommandBinderCmd implements CommandExecutor, TabCompleter {
                 NBTHandler nbtHandler = new NBTHandler(item);
                 if (args.length >= 3) {
                     nbtHandler.setMessage(messageType, String.join(" ", Arrays.copyOfRange(args, 2, args.length)));
-                    p.sendMessage(Messages.messageSet.replace("%type%", messageType.getMesssageIdentifier()).replace("%message%", String.join(" ", Arrays.copyOfRange(args, 2, args.length))));
+                    p.sendMessage(Messages.messageSet.replace("%type%", messageType.getMessageIdentifier()).replace("%message%", String.join(" ", Arrays.copyOfRange(args, 2, args.length))));
                 } else {
                     // If no message is provided, disable the output
                     nbtHandler.setMessage(messageType, "");
-                    p.sendMessage(Messages.messageUnset.replace("%type%", messageType.getMesssageIdentifier()));
+                    p.sendMessage(Messages.messageUnset.replace("%type%", messageType.getMessageIdentifier()));
                 }
                 return true;
             }
