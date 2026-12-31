@@ -54,10 +54,10 @@ public class NBTHandler {
                 // Remove the command from the array
                 cmds.remove(id-1);
                 // Cascading commands down to removed id, then remove last element.
-                for (int i = id; i < cmds.size(); i++) {
-                    itemMeta.getPersistentDataContainer().set(NamespacedKey.minecraft(this.commandPrefix + i), PersistentDataType.STRING, cmds.get(i+1));
+                for (int i = id; i <= cmds.size(); i++) {
+                    itemMeta.getPersistentDataContainer().set(NamespacedKey.minecraft(this.commandPrefix + i), PersistentDataType.STRING, cmds.get(i-1));
                 }
-                itemMeta.getPersistentDataContainer().remove(NamespacedKey.minecraft(this.commandPrefix + cmds.size()));
+                itemMeta.getPersistentDataContainer().remove(NamespacedKey.minecraft(this.commandPrefix + (cmds.size() + 1)));
 
                 this.item.setItemMeta(itemMeta);
             }
